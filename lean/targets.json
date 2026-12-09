@@ -24,6 +24,30 @@
           "value": "这个问题检验当有限字母表只具有结合乘法和单位元、元素可以没有逆元时，定理 6 对长期动力学的限制能否继续成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two, the trivial monoid, the constant identity configuration, and time zero are included. The two alternatives carry the specific values zero and positive infinity on the full space.",
+        "correspondence": {
+          "conclusion": "For each such global map either its forward iterates are uniformly equicontinuous and its entropy is zero, or it is sensitive and its entropy is positive infinity.",
+          "correspondence": "The integer-coordinate lattice indexed by Fin D represents the integer lattice. Cofinal finite-box agreement relations realize the source metric uniformity, and their dynamical covers give the source spanning entropy of the full shift. The universally quantified disjunction matches the finite-monoid extension.",
+          "definitions": "Section 2, printed p. 5, defines the prodiscrete full shift and the continuous, translation-commuting finite local CA. Section 3, printed pp. 7–9, gives the metric dynamics and entropy. Remark 3, printed p. 30, requires preservation of the monoid identity configuration.",
+          "hypotheses": "The dimension is at least two. The alphabet is an arbitrary finite monoid, and the global CA is a unital pointwise monoid endomorphism with continuity, the shift law, and a finite local presentation.",
+          "reviewer": "site-review-47ggy2_c0IwCdylNCib3bou8xrtct1_-jJAWb8KRI6A",
+          "scope": "The target covers the first clause of the final sentence of the second research direction. The subsequent clause asks which algebraic constraints force the dichotomy and has its own source location.",
+          "source_statement": "Section 9, second research direction, printed p. 32, asks whether Theorem 6 on printed p. 21 extends to cellular automata over finite monoids. The requested proposition is the full pair of dynamical and entropy alternatives."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, monoid homomorphisms, the product uniformity, iterates, and cover entropy. The proposed disproof imports the upstream module at the SHA stated on the first line of Solution.lean.",
+        "domains": "D ranges over natural numbers at least two, A over finite unital monoids, x over all lattice configurations, and the dynamical tests over all nonnegative iterates.",
+        "evidence": {
+          "audit_sha256": "bd3f0eb20e19c1d2b1373948684bb489fe291e793eddfa1aed937f05b6669c3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "997c560199bbfbbdf0a6567b95647c037706dc45669ddac12215580560a976b2"
+        },
+        "nonvacuity": "The identity cellular automaton witnesses the assumptions on every finite monoid. The fixed TrureTuring disproof uses a valid two-dimensional Boolean OR cellular automaton that violates the proposed conclusion.",
+        "preparer": "site-publication-c57b893194fb650e4ff54f88e929344cfcab13e3",
+        "reviewer": "site-review-47ggy2_c0IwCdylNCib3bou8xrtct1_-jJAWb8KRI6A",
+        "source_sha256": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29",
+        "target_digest": "16bedd3a4f3b8f0f8842e6d4b9768a4c0f5f567f448c7d979dab657e844c5e13"
+      },
       "source": {
         "authors": [
           "Niccolò Castronuovo",
@@ -37,7 +61,7 @@
         "revision": "c57b893194fb650e4ff54f88e929344cfcab13e3",
         "sha256": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16bedd3a4f3b8f0f8842e6d4b9768a4c0f5f567f448c7d979dab657e844c5e13"
     }
   }
