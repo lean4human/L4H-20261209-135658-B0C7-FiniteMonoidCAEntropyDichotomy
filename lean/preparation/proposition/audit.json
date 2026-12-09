@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included at equality. A one-element monoid is in scope, and A is inhabited by its identity.",
+      "clause": "dimension-and-alphabet",
+      "conclusion": "The dimension and alphabet binders apply to the complete disjunction for each eligible global map.",
+      "definitions": "In §2 the dimension is a positive integer and configurations are indexed by the integer lattice. An integer D ≥ 2 has a unique corresponding natural number. Fintype supplies finiteness and Monoid supplies an associative multiplication and an identity.",
+      "dependencies": "The dimension guard and the Fintype and Monoid binders use elementary Mathlib structures. The definition of the lattice uses Fin D and the integers.",
+      "hypotheses": "The dimension bound comes from Theorem 6 and is repeated in the second research direction. The finite group alphabet in the theorem is generalized to a finite monoid in the question.",
+      "nonvacuity": "At dimension two the identity automaton on the Boolean OR monoid satisfies all the premises, and the fixed upstream counterexample also has this dimension and alphabet.",
+      "quantifiers": "The outer binders range over every natural dimension satisfying 2 ≤ D, every alphabet A in Type equipped with Fintype and Monoid instances, and then every eligible F.",
+      "scope_and_credit": "The domain is the finite-monoid extension asked in §9. Castronuovo, Dennunzio, Kari and Margara proved Theorem 6 for finite group alphabets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant identity configuration belongs to X, as do arbitrary infinite-support configurations and configurations supported at a single site.",
+      "clause": "full-shift",
+      "conclusion": "The local rule, dynamics, and entropy are all interpreted on this full shift. The entropy expression ranges over univ.",
+      "definitions": "The local instance UniformSpace A := ⊥ is discrete. The function type carries the product uniformity, its induced topology is prodiscrete, and the Pi monoid operations act coordinatewise.",
+      "dependencies": "The lattice, Pi uniformity, and Pi monoid structure come from Mathlib. The centered boxes are cofinal among the finite-coordinate agreement entourages.",
+      "hypotheses": "Finiteness gives a compact metrizable full shift. Agreement on a finite centered box is exactly strict closeness at the corresponding Tychonoff scale on printed p. 5.",
+      "nonvacuity": "The full shift contains constant configurations for each alphabet element. For a two-element alphabet it also contains distinct configurations agreeing on any specified finite box.",
+      "quantifiers": "A configuration assigns an arbitrary element of A at every z in Fin D → ℤ, and F has the same full function space as domain and codomain.",
+      "scope_and_credit": "The full shift and its prodiscrete topology come from §2. The same construction applies to the finite monoids asked about in §9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity of a monoid can be an element such as false under Boolean OR. The condition also makes sense on the one-element monoid.",
+      "clause": "unital-endomorphism",
+      "conclusion": "The dichotomy is tested on maps with both monoid laws, along with the remaining CA premises stated in the target.",
+      "definitions": "Lean X →* X packages the global function and the laws for preserving pointwise multiplication and the constant identity configuration.",
+      "dependencies": "Mathlib MonoidHom expresses the two laws for the function-space monoid. The manuscript supplies the source meaning of the constant identity.",
+      "hypotheses": "Section 2 supplies the global endomorphism condition for algebraic CAs. Remark 3 on printed p. 30 explicitly requires a monoid CA to fix the identity configuration.",
+      "nonvacuity": "The identity global map is a monoid endomorphism for every A. The two-dimensional Boolean OR counterexample preserves both required monoid laws.",
+      "quantifiers": "For each fixed D and finite monoid A the universal binder ranges over monoid homomorphisms from X to X.",
+      "scope_and_credit": "The identity-preserving requirement is the paper’s monoid convention in Remark 3. The Boolean OR instance is supplied by the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton window at the origin expresses radius-zero rules. An empty window describes a constant rule, and the global unit law then forces the constant identity output.",
+      "clause": "cellular-automaton",
+      "conclusion": "Once these antecedents and the endomorphism condition hold, the target requires the full entropy and dynamics disjunction.",
+      "definitions": "The subtype of W indexes the finite input tuple, and the rule sees precisely x at z + w.val. The shift x(u + z) represents the paper’s x(z + u) by commutativity of lattice addition.",
+      "dependencies": "Mathlib Finset, Pi addition, and continuity on the product topology model the finite local formula and the shift law. The source provides the Curtis–Hedlund–Lyndon equivalence.",
+      "hypotheses": "Printed p. 5 defines a CA by continuity and shift commutation and gives the equivalent finite-local presentation. The target explicitly records all three properties.",
+      "nonvacuity": "The identity automaton uses the singleton origin window with the projection rule. The upstream OR automaton provides a window with three offsets and satisfies both global CA laws.",
+      "quantifiers": "The finite window and its rule are existential witnesses for the given F. The resulting formula applies at every x and z, and the shift law quantifies over every u and x.",
+      "scope_and_credit": "The ordinary CA conditions are from §2. Their application to a monoid retains the paper’s finite local presentation and the additional law from Remark 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family includes time zero, as in k ≥ 0 on printed p. 8. The separation scale is measured with strict closeness for every input pair.",
+      "clause": "equicontinuity",
+      "conclusion": "The left disjunct requires uniform equicontinuity together with full-shift entropy equal to zero.",
+      "definitions": "UniformEquicontinuous on the product uniformity is the uniform epsilon–delta condition from printed p. 8. The paper’s centered-box metric induces the same uniformity.",
+      "dependencies": "Mathlib provides UniformEquicontinuous. The centered-box metric and finite-coordinate agreement describe cofinal input and output scales.",
+      "hypotheses": "The predicate concerns the full forward family of the same continuous monoid CA quantified above.",
+      "nonvacuity": "The identity map has uniformly equicontinuous iterates. In the fixed OR example a propagated seed witnesses failure of uniform equicontinuity.",
+      "quantifiers": "For every output entourage one input entourage controls every pair of configurations and all iterates indexed by k : ℕ.",
+      "scope_and_credit": "The uniform definition is from §3, and the joint equicontinuous and zero-entropy alternative is from Theorem 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The iterates include k = 0. A separating scale can be represented by a box containing the origin, and arbitrarily small input entourages remain available.",
+      "clause": "sensitivity",
+      "conclusion": "The right disjunct requires sensitivity to initial conditions together with full-shift entropy equal to positive infinity.",
+      "definitions": "Metric ball relations form a cofinal basis. Taking the complement of an open output relation gives separation at least the corresponding positive epsilon, just as in §3.",
+      "dependencies": "The local predicate uses Mathlib uniformity, relation membership, and Function.iterate. The paper’s compatible metric converts the two entourage tests into the stated inequalities.",
+      "hypotheses": "The predicate uses the product uniformity on the entire configuration space and the forward iterates of the given cellular automaton.",
+      "nonvacuity": "The requirement is substantive on a nontrivial alphabet. The identity map, for example, always stays in the separating entourage if the input pair already lies there.",
+      "quantifiers": "One output entourage U works for every base x and every input entourage V. The close y and the time k can depend on both x and V.",
+      "scope_and_credit": "The sensitivity quantifiers come from printed p. 8. Their conjunction with infinite entropy is the second branch of the group theorem extended in §9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entropy alone cannot establish the first branch. The second branch requires the extended-real top value, so finite positive entropy also fails to realize either branch.",
+      "clause": "entropy-dichotomy",
+      "conclusion": "The first branch is equicontinuity and entropy zero. The second branch is sensitivity and entropy +∞. The target states that this alternative holds and the cited result proves its negation.",
+      "definitions": "On a compact metrizable full shift, uniform dynamical covers compute the Bowen–Dinaburg entropy via the spanning-set characterization. For the centered-box entourages each cover class is exactly one realized finite space-time trace.",
+      "dependencies": "Mathlib Dynamics.coverEntropy is applied to univ. The equivalence with the source normalization follows from finite-box agreement and the spanning or trace formulations on printed pp. 7–9.",
+      "hypotheses": "The entropy is taken on all of X, expressed by univ. The finite-alphabet product is compact and the CA premise supplies continuity.",
+      "nonvacuity": "The Boolean OR automaton has zero full-shift entropy and fails equicontinuity. Its established properties exclude both branches of this universal claim.",
+      "quantifiers": "For every eligible F the conclusion is a disjunction of two conjunctions, with a specific entropy equality in each branch.",
+      "scope_and_credit": "The four paper authors prove the group theorem on printed p. 21 and propose the monoid extension on p. 32. The fixed TrureTuring result supplies the refutation of that extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "997c560199bbfbbdf0a6567b95647c037706dc45669ddac12215580560a976b2",
+  "repository": "lean4human/L4H-20261209-135658-B0C7-FiniteMonoidCAEntropyDichotomy",
+  "reviewer_operation": "site-review-47ggy2_c0IwCdylNCib3bou8xrtct1_-jJAWb8KRI6A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension and alphabet binders, full-shift domain, unitality and finite-local CA requirements account for the complete source domain. The metric definitions of equicontinuity and sensitivity carry over by the common centered-box uniformity. The full-shift cover entropy has the source spanning-set normalization. Both conjunctions of Theorem 6 are present with the source quantifier order. This covers the complete finite-monoid question in the first clause of the §9 sentence. The classification of algebraic constraints in the next clause is an independent question.",
+  "source_digest": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29",
+  "target_id": "proposition"
+}
