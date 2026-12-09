@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(D\\ge 2\\) be an integer and \\(A\\) a finite monoid.",
+      "id": "dimension-and-alphabet",
+      "lean_fragment": "∀ (D : ℕ), 2 ≤ D → ∀ (A : Type) [Fintype A] [Monoid A],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip the full shift \\(X=A^{\\mathbb{Z}^D}\\) with the product of the discrete topologies on \\(A\\) and with pointwise multiplication.",
+      "id": "full-shift",
+      "lean_fragment": "letI : UniformSpace A := ⊥\n    let X := FiniteMonoidCALattice D → A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The global map preserves pointwise multiplication and the constant identity configuration.",
+      "id": "unital-endomorphism",
+      "lean_fragment": "∀ F : X →* X,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is continuous, commutes with every lattice translation, and is given by a local rule on a finite neighborhood.",
+      "id": "cellular-automaton",
+      "lean_fragment": "(∃ (W : Finset (FiniteMonoidCALattice D)) (rule : (W → A) → A),\n        (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →\n      Continuous (F : X → X) →\n      (∀ (u : FiniteMonoidCALattice D) (x : X),\n        F (fun z => x (u + z)) = fun z => F x (u + z)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equicontinuity is uniform for the family \\((F^n)_{n\\ge 0}\\) in the full-shift uniformity.",
+      "id": "equicontinuity",
+      "lean_fragment": "UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sensitivity uses one positive separation scale for all base configurations and allows any forward iterate.",
+      "id": "sensitivity",
+      "lean_fragment": "∃ U ∈ 𝓤 X, ∀ x, ∀ V ∈ 𝓤 X, ∃ y k, (x, y) ∈ V ∧ (F^[k] x, F^[k] y) ∉ U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every such \\(F\\) be either equicontinuous with \\(h_{\\mathrm{top}}(F)=0\\), or sensitive to initial conditions with \\(h_{\\mathrm{top}}(F)=+\\infty\\)?",
+      "id": "entropy-dichotomy",
+      "lean_fragment": "(UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k]) ∧\n        Dynamics.coverEntropy F univ = 0) ∨\n      (finiteMonoidCASensitive F ∧ Dynamics.coverEntropy F univ = ⊤)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c57b893194fb650e4ff54f88e929344cfcab13e3",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full finite-monoid question from §9, including each dynamical property and its associated entropy value. The proposed proof submission cites the existing TrureTuring refutation for the two-dimensional Boolean OR full shift.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio, Jarkko Kari and Luciano Margara proved the finite-group result and asked for its finite-monoid extension. The fixed TrureTuring module MonoidCADichotomyRefutation provides the formal disproof.",
+      "motivation": "Theorem 6 links topological entropy and orbit stability for finite group cellular automata in dimension at least two. The question tests whether the same link survives for finite alphabets with associative multiplication and a unit when inverses can be absent.",
+      "statement": "Let \\(D\\ge 2\\) be an integer and \\(A\\) a finite monoid. Equip the full shift \\(X=A^{\\mathbb{Z}^D}\\) with the product of the discrete topologies on \\(A\\) and with pointwise multiplication. Let \\(F:X\\to X\\) be a cellular automaton whose global map is a unital monoid endomorphism. Must every such \\(F\\) be either equicontinuous with \\(h_{\\mathrm{top}}(F)=0\\), or sensitive to initial conditions with \\(h_{\\mathrm{top}}(F)=+\\infty\\)?",
+      "title": "Does the entropy dichotomy for group cellular automata extend to finite monoids?"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化第 9 节关于有限幺半群的完整问题，保留两支的动力学性质和熵值。拟提交的解答引用 TrureTuring 对二维布尔 OR 全移位的既有形式化否证。",
+      "credit": "Niccolò Castronuovo、Alberto Dennunzio、Jarkko Kari 和 Luciano Margara 证明有限群的定理 6 并提出有限幺半群推广问题。固定的 TrureTuring 模块 MonoidCADichotomyRefutation 提供形式化否证。",
+      "motivation": "定理 6 将维数至少为二的有限群元胞自动机的拓扑熵与轨道稳定性联系起来。这个问题检验当有限字母表保留结合乘法与单位元、元素可以没有逆元时，这一联系能否延续。",
+      "statement": "设 \\(D\\ge 2\\) 为整数，\\(A\\) 为有限幺半群。在全移位 \\(X=A^{\\mathbb{Z}^D}\\) 上取由 \\(A\\) 的离散拓扑诱导的乘积拓扑，并按坐标定义乘法。设元胞自动机 \\(F:X\\to X\\) 的整体映射是保单位元的幺半群自同态。每个这样的 \\(F\\) 是否必然满足以下两种情形之一：等度连续且 \\(h_{\\mathrm{top}}(F)=0\\)，或对初始条件敏感且 \\(h_{\\mathrm{top}}(F)=+\\infty\\)？",
+      "title": "群元胞自动机的拓扑熵二分能否推广到有限幺半群？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135658-B0C7-FiniteMonoidCAEntropyDichotomy",
+  "review_scope": {
+    "boundary_cases": "Dimension two, the trivial monoid, the constant identity configuration, and time zero are included. The two alternatives carry the specific values zero and positive infinity on the full space.",
+    "correspondence": {
+      "conclusion": "For each such global map either its forward iterates are uniformly equicontinuous and its entropy is zero, or it is sensitive and its entropy is positive infinity.",
+      "correspondence": "The integer-coordinate lattice indexed by Fin D represents the integer lattice. Cofinal finite-box agreement relations realize the source metric uniformity, and their dynamical covers give the source spanning entropy of the full shift. The universally quantified disjunction matches the finite-monoid extension.",
+      "definitions": "Section 2, printed p. 5, defines the prodiscrete full shift and the continuous, translation-commuting finite local CA. Section 3, printed pp. 7–9, gives the metric dynamics and entropy. Remark 3, printed p. 30, requires preservation of the monoid identity configuration.",
+      "hypotheses": "The dimension is at least two. The alphabet is an arbitrary finite monoid, and the global CA is a unital pointwise monoid endomorphism with continuity, the shift law, and a finite local presentation.",
+      "reviewer": "site-review-47ggy2_c0IwCdylNCib3bou8xrtct1_-jJAWb8KRI6A",
+      "scope": "The target covers the first clause of the final sentence of the second research direction. The subsequent clause asks which algebraic constraints force the dichotomy and has its own source location.",
+      "source_statement": "Section 9, second research direction, printed p. 32, asks whether Theorem 6 on printed p. 21 extends to cellular automata over finite monoids. The requested proposition is the full pair of dynamical and entropy alternatives."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, monoid homomorphisms, the product uniformity, iterates, and cover entropy. The proposed disproof imports the upstream module at the SHA stated on the first line of Solution.lean.",
+    "domains": "D ranges over natural numbers at least two, A over finite unital monoids, x over all lattice configurations, and the dynamical tests over all nonnegative iterates.",
+    "nonvacuity": "The identity cellular automaton witnesses the assumptions on every finite monoid. The fixed TrureTuring disproof uses a valid two-dimensional Boolean OR cellular automaton that violates the proposed conclusion.",
+    "preparer": "site-publication-c57b893194fb650e4ff54f88e929344cfcab13e3",
+    "reviewer": "site-review-47ggy2_c0IwCdylNCib3bou8xrtct1_-jJAWb8KRI6A",
+    "source_sha256": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29",
+    "target_digest": "16bedd3a4f3b8f0f8842e6d4b9768a4c0f5f567f448c7d979dab657e844c5e13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Jarkko Kari",
+      "Luciano Margara"
+    ],
+    "locator": "arXiv:2611.16746v1, §9, second research direction, first clause of the final sentence, printed p. 32, extending Theorem 6 (printed p. 21).",
+    "path": "README.md",
+    "prior_credit": "Castronuovo, Dennunzio, Kari and Margara prove the finite-group case in Theorem 6 and ask for the finite-monoid extension in §9. At the cited revision, TrureTuring contributors refute the extension with a two-dimensional Boolean OR cellular automaton that has zero topological entropy and fails equicontinuity.",
+    "revision": "c57b893194fb650e4ff54f88e929344cfcab13e3",
+    "sha256": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29"
+  },
+  "source_digest": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29",
+  "sources": {
+    "README.md": {
+      "sha256": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Function Set\nopen scoped Topology Uniformity SetRel\n\nprivate abbrev FiniteMonoidCALattice (D : ℕ) := Fin D → ℤ\n\nprivate def finiteMonoidCASensitive {X : Type*} [UniformSpace X] (F : X → X) : Prop :=\n  ∃ U ∈ 𝓤 X, ∀ x, ∀ V ∈ 𝓤 X, ∃ y k, (x, y) ∈ V ∧ (F^[k] x, F^[k] y) ∉ U\n\n/-- The finite-monoid extension of Theorem 6 asked in §9 of arXiv:2611.16746v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D : ℕ), 2 ≤ D → ∀ (A : Type) [Fintype A] [Monoid A],\n    letI : UniformSpace A := ⊥\n    let X := FiniteMonoidCALattice D → A\n    ∀ F : X →* X,\n      (∃ (W : Finset (FiniteMonoidCALattice D)) (rule : (W → A) → A),\n        (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →\n      Continuous (F : X → X) →\n      (∀ (u : FiniteMonoidCALattice D) (x : X),\n        F (fun z => x (u + z)) = fun z => F x (u + z)) →\n      (UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k]) ∧\n        Dynamics.coverEntropy F univ = 0) ∨\n      (finiteMonoidCASensitive F ∧ Dynamics.coverEntropy F univ = ⊤)\n",
+    "state": "preparing",
+    "target_digest": "16bedd3a4f3b8f0f8842e6d4b9768a4c0f5f567f448c7d979dab657e844c5e13"
+  },
+  "target_id": "proposition"
+}
