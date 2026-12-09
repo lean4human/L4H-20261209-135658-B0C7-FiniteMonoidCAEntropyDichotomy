@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135658-B0C7-FiniteMonoidCAEntropyDichotomy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(D\\ge 2\\) be an integer and \\(A\\) a finite monoid. Equip the full shift \\(X=A^{\\mathbb{Z}^D}\\) with the product of the discrete topologies on \\(A\\) and with pointwise multiplication. Let \\(F:X\\to X\\) be a cellular automaton whose global map is a unital monoid endomorphism. Must every such \\(F\\) be either equicontinuous with \\(h_{\\mathrm{top}}(F)=0\\), or sensitive to initial conditions with \\(h_{\\mathrm{top}}(F)=+\\infty\\)?",
+          "title": "Does the entropy dichotomy for group cellular automata extend to finite monoids?",
+          "value": "The question tests whether the restriction on long-term dynamics from Theorem 6 survives for finite alphabets with an identity and an associative multiplication, where elements may lack inverses."
+        },
+        "zh": {
+          "statement": "设 \\(D\\ge 2\\) 为整数，\\(A\\) 为有限幺半群。在全移位 \\(X=A^{\\mathbb{Z}^D}\\) 上取由 \\(A\\) 的离散拓扑诱导的乘积拓扑，并按坐标定义乘法。设元胞自动机 \\(F:X\\to X\\) 的整体映射是保单位元的幺半群自同态。每个这样的 \\(F\\) 是否必然满足以下两种情形之一：等度连续且 \\(h_{\\mathrm{top}}(F)=0\\)，或对初始条件敏感且 \\(h_{\\mathrm{top}}(F)=+\\infty\\)？",
+          "title": "群元胞自动机的拓扑熵二分能否推广到有限幺半群？",
+          "value": "这个问题检验当有限字母表只具有结合乘法和单位元、元素可以没有逆元时，定理 6 对长期动力学的限制能否继续成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Niccolò Castronuovo",
+          "Alberto Dennunzio",
+          "Jarkko Kari",
+          "Luciano Margara"
+        ],
+        "locator": "arXiv:2611.16746v1, §9, second research direction, first clause of the final sentence, printed p. 32, extending Theorem 6 (printed p. 21).",
+        "path": "README.md",
+        "prior_credit": "Castronuovo, Dennunzio, Kari and Margara prove the finite-group case in Theorem 6 and ask for the finite-monoid extension in §9. At the cited revision, TrureTuring contributors refute the extension with a two-dimensional Boolean OR cellular automaton that has zero topological entropy and fails equicontinuity.",
+        "revision": "c57b893194fb650e4ff54f88e929344cfcab13e3",
+        "sha256": "3dea939268e9e5ab920586646ad8c064564194ef188a6f27237680d289654b29"
+      },
+      "state": "preparing",
+      "target_digest": "16bedd3a4f3b8f0f8842e6d4b9768a4c0f5f567f448c7d979dab657e844c5e13"
+    }
+  }
 }
